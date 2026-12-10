@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sprivo-backend"
+version = "2.0.0"
+description = "Sprivo v2.0 — 短视频 AI 视听拉片与爆款重构工作台（Headless Core + LangGraph + FastMCP）"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "aiosqlite>=0.20.0",
+    "alembic>=1.14.0",
+    "httpx>=0.28.0",
+    "sse-starlette>=2.2.0",
+    "langgraph>=0.3.0",
+    "langchain-core>=0.3.0",
+    "fastmcp>=2.0.0",
+    "scenedetect>=0.6.5",
+    "opencv-python-headless>=4.10.0",
+    "imageio-ffmpeg>=0.5.1",
+    "pillow>=11.0.0",
+    "numpy>=2.1.0",
+    "keyring>=25.5.0",
+    "python-multipart>=0.0.18",
+    "python-docx>=1.1.2",
+    "click>=8.1.7",
+    "rich>=13.9.0",
+    "pyyaml>=6.0.2",
+    "pywebview>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+sprivo-cli = "cli.sprivo_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "cli*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

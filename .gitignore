@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.tsbuildinfo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 应用数据区与敏感配置（禁止入库）
+workbench-data/
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

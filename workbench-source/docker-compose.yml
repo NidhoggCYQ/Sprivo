@@ -1,0 +1,22 @@
+services:
+  sprivo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sprivo-v2
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../workbench-data:/app/workbench-data
+    environment:
+      - SPRIVO_HOST=0.0.0.0
+      - SPRIVO_PORT=8000
+      - SPRIVO_DATA_DIR=/app/workbench-data
+      - SPRIVO_FRONTEND_URL=http://localhost:8000
+      # 可选：通过环境变量直接注入国内/海外 API Key，避免写入仓库
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - ARK_API_KEY=${ARK_API_KEY:-}
+      - SILICONFLOW_API_KEY=${SILICONFLOW_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped

@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@layer base {
+  /* =====================================================================
+   * Apple Studio Light — 澄澈柔白液态玻璃
+   * ===================================================================== */
+  :root {
+    color-scheme: light;
+    --bg-frame: #e9ecf2;
+    --bg-canvas: #f4f5f8;
+    --bg-canvas-glow-1: rgba(0, 113, 227, 0.11);
+    --bg-canvas-glow-2: rgba(32, 184, 201, 0.09);
+    --bg-stage: rgba(255, 255, 255, 0.84);
+    --bg-glass: rgba(255, 255, 255, 0.72);
+    --bg-glass-strong: rgba(255, 255, 255, 0.94);
+    --bg-sidebar: rgba(255, 255, 255, 0.68);
+    --bg-inset: rgba(15, 23, 42, 0.04);
+    --bg-inset-hover: rgba(15, 23, 42, 0.075);
+    --bg-code: #f2f4f8;
+    --bg-segment: rgba(15, 23, 42, 0.055);
+    --bg-segment-active: #ffffff;
+
+    --text-primary: #1d1d1f;
+    --text-secondary: #515154;
+    --text-tertiary: #86868b;
+    --text-code: #0f3d6e;
+
+    --border-hairline: rgba(15, 23, 42, 0.075);
+    --border-strong: rgba(15, 23, 42, 0.14);
+    --specular-top: rgba(255, 255, 255, 0.96);
+
+    --shadow-stage: 0 2px 12px -4px rgba(15, 23, 42, 0.06), 0 18px 40px -22px rgba(15, 23, 42, 0.12);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 10px 26px -14px rgba(15, 23, 42, 0.09);
+    --shadow-floating: 0 20px 50px -14px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-segment: 0 1px 3px rgba(15, 23, 42, 0.11);
+
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --accent-soft: rgba(0, 113, 227, 0.1);
+    --accent-border: rgba(0, 113, 227, 0.25);
+    --accent-text: #0066cc;
+
+    --danger-soft: rgba(255, 59, 48, 0.1);
+    --danger-border: rgba(255, 59, 48, 0.25);
+    --danger-text: #c81e1e;
+
+    --success-soft: rgba(52, 199, 89, 0.11);
+    --success-border: rgba(52, 199, 89, 0.28);
+    --success-text: #1b7f37;
+
+    --warning-soft: rgba(255, 149, 0, 0.11);
+    --warning-border: rgba(255, 149, 0, 0.28);
+    --warning-text: #a15200;
+
+    --indigo-soft: rgba(88, 86, 214, 0.1);
+    --indigo-border: rgba(88, 86, 214, 0.25);
+    --indigo-text: #4644b8;
+  }
+
+  /* =====================================================================
+   * Apple Pro Dark — macOS Tahoe 深空曜石 + 悬浮毛玻璃岛
+   * ===================================================================== */
+  .dark {
+    color-scheme: dark;
+    --bg-frame: #07080b;
+    --bg-canvas: #0b0c10;
+    --bg-canvas-glow-1: rgba(39, 137, 238, 0.14);
+    --bg-canvas-glow-2: rgba(32, 184, 201, 0.1);
+    --bg-stage: rgba(19, 20, 26, 0.78);
+    --bg-glass: rgba(28, 30, 38, 0.66);
+    --bg-glass-strong: rgba(34, 36, 45, 0.92);
+    --bg-sidebar: rgba(21, 22, 28, 0.76);
+    --bg-inset: rgba(255, 255, 255, 0.045);
+    --bg-inset-hover: rgba(255, 255, 255, 0.085);
+    --bg-code: rgba(11, 12, 16, 0.85);
+    --bg-segment: rgba(255, 255, 255, 0.06);
+    --bg-segment-active: rgba(255, 255, 255, 0.14);
+
+    --text-primary: #f5f5f7;
+    --text-secondary: #adadb5;
+    --text-tertiary: #7d7d87;
+    --text-code: #7dd3fc;
+
+    --border-hairline: rgba(255, 255, 255, 0.075);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --specular-top: rgba(255, 255, 255, 0.11);
+
+    --shadow-stage: 0 2px 10px rgba(0, 0, 0, 0.45), 0 24px 60px -24px rgba(0, 0, 0, 0.78);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 32px -18px rgba(0, 0, 0, 0.65);
+    --shadow-floating: 0 26px 64px -16px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.45);
+    --shadow-segment: 0 1px 4px rgba(0, 0, 0, 0.45);
+
+    --accent: #0a84ff;
+    --accent-hover: #2997ff;
+    --accent-soft: rgba(10, 132, 255, 0.16);
+    --accent-border: rgba(10, 132, 255, 0.35);
+    --accent-text: #5ac8fa;
+
+    --danger-soft: rgba(255, 69, 58, 0.15);
+    --danger-border: rgba(255, 69, 58, 0.34);
+    --danger-text: #ff6961;
+
+    --success-soft: rgba(48, 209, 88, 0.15);
+    --success-border: rgba(48, 209, 88, 0.32);
+    --success-text: #32d74b;
+
+    --warning-soft: rgba(255, 159, 10, 0.15);
+    --warning-border: rgba(255, 159, 10, 0.34);
+    --warning-text: #ffb340;
+
+    --indigo-soft: rgba(94, 92, 230, 0.18);
+    --indigo-border: rgba(94, 92, 230, 0.38);
+    --indigo-text: #a5a4ff;
+  }
+
+  html,
+  body {
+    height: 100%;
+    background-color: var(--bg-frame);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+  }
+}
+
+/* 外层环境光底板（承托悬浮侧栏岛 + 悬浮主舞台） */
+.apple-frame {
+  background-color: var(--bg-frame);
+  background-image:
+    radial-gradient(55% 48% at 10% 0%, var(--bg-canvas-glow-1), transparent 72%),
+    radial-gradient(50% 45% at 90% 100%, var(--bg-canvas-glow-2), transparent 70%);
+}
+
+/* 悬浮圆角主舞台（替代生硬田字格分割） */
+.apple-stage {
+  background-color: var(--bg-stage);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 var(--specular-top), var(--shadow-stage);
+}
+
+/* 悬浮毛玻璃侧栏岛 */
+.apple-sidebar-island {
+  background-color: var(--bg-sidebar);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 var(--specular-top), var(--shadow-stage);
+}
+
+/* 液态玻璃卡片 */
+.apple-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 var(--specular-top), var(--shadow-card);
+}
+
+.apple-glass-strong {
+  background-color: var(--bg-glass-strong);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 var(--specular-top), var(--shadow-floating);
+}
+
+.apple-inset {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-hairline);
+}
+
+.apple-code {
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-code);
+}
+
+/* Apple 柔和渐变主标题字 */
+.apple-hero-title {
+  background: linear-gradient(180deg, var(--text-primary) 25%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Apple 分段控制器 */
+.apple-segmented {
+  background-color: var(--bg-segment);
+  border: 1px solid var(--border-hairline);
+  padding: 3px;
+  border-radius: 11px;
+}
+
+.apple-segment-btn {
+  border-radius: 8px;
+  color: var(--text-secondary);
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.apple-segment-btn:hover {
+  color: var(--text-primary);
+}
+
+.apple-segment-btn[data-active="true"] {
+  background-color: var(--bg-segment-active);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-segment);
+}
+
+/* Apple 按钮家族 */
+.apple-btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px -6px rgba(0, 113, 227, 0.55);
+  transition: all 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.apple-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  transform: translateY(-0.5px);
+}
+
+.apple-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.apple-btn-glass {
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  transition: all 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.apple-btn-glass:hover:not(:disabled) {
+  background-color: var(--bg-inset-hover);
+  border-color: var(--border-strong);
+}
+
+.apple-btn-glass:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* 输入框 */
+.apple-input {
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.apple-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.apple-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+select.apple-input option {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* 语义色 */
+.t-primary { color: var(--text-primary); }
+.t-secondary { color: var(--text-secondary); }
+.t-tertiary { color: var(--text-tertiary); }
+.t-accent { color: var(--accent-text); }
+.t-danger { color: var(--danger-text); }
+.t-success { color: var(--success-text); }
+.t-warning { color: var(--warning-text); }
+.t-indigo { color: var(--indigo-text); }
+.b-hairline { border-color: var(--border-hairline); }
+
+.badge-accent {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.badge-danger {
+  background-color: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+  white-space: nowrap;
+}
+
+.badge-success {
+  background-color: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+  white-space: nowrap;
+}
+
+.badge-warning {
+  background-color: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+  color: var(--warning-text);
+  white-space: nowrap;
+}
+
+.badge-indigo {
+  background-color: var(--indigo-soft);
+  border: 1px solid var(--indigo-border);
+  color: var(--indigo-text);
+  white-space: nowrap;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
